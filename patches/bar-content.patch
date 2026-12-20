@@ -1,0 +1,28 @@
+--- a/modules/ii/bar/BarContent.qml
++++ b/modules/ii/bar/BarContent.qml
+@@ -6,6 +6,7 @@
+ import qs
+ import qs.services
+ import qs.modules.ii.keepass
++import qs.modules.ii.bar
+ import qs.modules.common
+ import qs.modules.common.widgets
+ import qs.modules.common.functions
+@@ -113,7 +113,6 @@
+         BarGroup {
+             id: leftCenterGroup
+             anchors.verticalCenter: parent.verticalCenter
+-            implicitWidth: root.centerSideModuleWidth
+ 
+             KeepassButton {
+                 Layout.alignment: Qt.AlignVCenter
+@@ -126,6 +125,10 @@
+             Media {
+                 visible: root.useShortenedForm < 2
+                 Layout.fillWidth: true
+             }
++
++            ZunoMedia {
++                allowedByBar: root.useShortenedForm < 2
++            }
+         }

@@ -1,0 +1,20 @@
+--- a/modules/ii/bar/Media.qml
++++ b/modules/ii/bar/Media.qml
+@@ -16,7 +16,7 @@
+     readonly property string cleanedTitle: StringUtils.cleanMusicTitle(activePlayer?.trackTitle) || Translation.tr("No media")
+ 
+     Layout.fillHeight: true
+-    implicitWidth: rowLayout.implicitWidth + rowLayout.spacing * 2
++    implicitWidth: mediaCircProg.implicitSize
+     implicitHeight: Appearance.sizes.barHeight
+ 
+     Timer {
+@@ -73,7 +73,7 @@
+         }
+ 
+         StyledText {
+-            visible: Config.options.bar.verbose
++            visible: false
+             width: rowLayout.width - (CircularProgress.size + rowLayout.spacing * 2)
+             Layout.alignment: Qt.AlignVCenter
+             Layout.fillWidth: true // Ensures the text takes up available space
