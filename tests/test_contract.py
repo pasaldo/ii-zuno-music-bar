@@ -4,6 +4,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 WIDGET = ROOT / "overlay/quickshell/ii/modules/ii/bar/ZunoMedia.qml"
+ICON = ROOT / "overlay/icons/hicolor/scalable/apps/Logo.png"
 PATCH = ROOT / "patches/bar-content.patch"
 MEDIA_PATCH = ROOT / "patches/media-hide-track-text.patch"
 BAR_PATCH = PATCH
@@ -33,8 +34,18 @@ class ZunoWidgetContract(unittest.TestCase):
     def test_shows_zuno_icon_and_keeps_widget_compact(self):
         source = WIDGET.read_text(encoding="utf-8")
         self.assertIn('source: "image://icon/zuno"', source)
+        self.assertTrue(ICON.is_file(), "the zuno icon must ship with the installer")
         self.assertIn("Layout.maximumWidth: 132", source)
         self.assertIn("-            implicitWidth: root.centerSideModuleWidth", BAR_PATCH.read_text(encoding="utf-8"))
+
+    def test_installer_deploys_and_verifies_the_zuno_icon(self):
+        apply_script = (ROOT / "scripts/apply.sh").read_text(encoding="utf-8")
+        verify_script = (ROOT / "scripts/verify.sh").read_text(encoding="utf-8")
+
+        self.assertIn('ICON_SOURCE="icons/hicolor/scalable/apps/Logo.png"', (ROOT / "scripts/lib.sh").read_text(encoding="utf-8"))
+        self.assertIn('ICON_REL="icons/hicolor/256x256/apps/zuno.png"', (ROOT / "scripts/lib.sh").read_text(encoding="utf-8"))
+        self.assertIn('install -D -m 0644 "$icon_source" "$icon_target"', apply_script)
+        self.assertIn('cmp -s "$icon_source" "$icon_target"', verify_script)
 
     def test_patch_keeps_generic_widget_and_adds_zuno_widget(self):
         patch = PATCH.read_text(encoding="utf-8")

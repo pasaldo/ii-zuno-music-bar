@@ -21,6 +21,11 @@ media="$QS_DIR/$MEDIA_REL"
 [ -s "$PATCH_FILE" ] || die "Falta el parche $PATCH_FILE."
 [ -s "$MEDIA_PATCH_FILE" ] || die "Falta el parche $MEDIA_PATCH_FILE."
 [ -f "$OVERLAY_DIR/modules/ii/bar/ZunoMedia.qml" ] || die "Falta ZunoMedia.qml."
+icon_source="$PROJECT_DIR/overlay/$ICON_SOURCE"
+[ -s "$icon_source" ] || die "Falta el icono $icon_source."
+icon_target="$HOME/.local/share/$ICON_REL"
+[ ! -e "$icon_target" ] || cmp -s "$icon_source" "$icon_target" \
+  || die "$icon_target ya existe y es distinto; no se sobrescribió."
 
 bar_applied=0
 media_applied=0
@@ -46,7 +51,7 @@ validate_patch "$TARGET_REL" "$target" "$bar_applied"
 validate_patch "$MEDIA_REL" "$media" "$media_applied"
 
 if [ "$DRY_RUN" = 1 ]; then
-  log "[simulación] Instalaría el widget y ocultaría los metadatos de ambos reproductores en $QS_DIR."
+  log "[simulación] Instalaría widget e icono y ocultaría los metadatos de ambos reproductores."
   exit 0
 fi
 
@@ -69,10 +74,11 @@ if [ -f "$widget_target" ] && ! cmp -s "$OVERLAY_DIR/modules/ii/bar/ZunoMedia.qm
   fi
 fi
 install -D -m 0644 "$OVERLAY_DIR/modules/ii/bar/ZunoMedia.qml" "$widget_target"
+install -D -m 0644 "$icon_source" "$icon_target"
 if [ "$bar_applied" != 1 ]; then
   patch -p1 -s --no-backup-if-mismatch -d "$QS_DIR" < "$PATCH_FILE"
 fi
 if [ "$media_applied" != 1 ]; then
   patch -p1 -s --no-backup-if-mismatch -d "$QS_DIR" < "$MEDIA_PATCH_FILE"
 fi
-log "Widget instalado. Reinicia Quickshell con Ctrl+Super+R."
+log "Widget e icono instalados. Reinicia Quickshell con Ctrl+Super+R."

@@ -30,7 +30,10 @@ curl -fsSL https://raw.githubusercontent.com/pasaldo/ii-zuno-music-bar/master/in
 
 El instalador solo modifica `modules/ii/bar/BarContent.qml` mediante un parche: conserva el
 reproductor original y añade el control de Zuno junto a él. También instala
-`modules/ii/bar/ZunoMedia.qml`. Conserva un backup de la barra en
+`modules/ii/bar/ZunoMedia.qml` y el icono `Logo.png` como `zuno.png` en
+`~/.local/share/icons/hicolor/256x256/apps/`, para que no dependa del tema de iconos del sistema.
+Si ya existe un icono distinto con ese nombre, el instalador se detiene en vez de sobrescribirlo.
+Conserva un backup de la barra en
 `~/.local/state/ii-zuno-music-bar/`. No reinicia Quickshell por su cuenta.
 
 Opciones: `--dry-run`, `--verify`, `--uninstall`, `--force` (solo tras revisar cambios upstream),

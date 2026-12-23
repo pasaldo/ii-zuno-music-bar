@@ -19,6 +19,15 @@ if [ -f "$QS_DIR/modules/ii/bar/ZunoMedia.qml" ]; then
 else
   echo "[pendiente] Widget no instalado."
 fi
+icon_source="$PROJECT_DIR/overlay/$ICON_SOURCE"
+icon_target="$HOME/.local/share/$ICON_REL"
+if [ -f "$icon_target" ]; then
+  cmp -s "$icon_source" "$icon_target" \
+    && echo "[ok] Icono de Zuno instalado." \
+    || { echo "DIFIERE: $icon_target"; errors=$((errors + 1)); }
+else
+  echo "FALTA: $icon_target"; errors=$((errors + 1))
+fi
 media="$QS_DIR/$MEDIA_REL"
 if [ -f "$media" ] && patch -p1 -R --dry-run -s -f -d "$QS_DIR" < "$MEDIA_PATCH_FILE" >/dev/null 2>&1; then
   echo "[ok] Texto de metadatos oculto en Media."

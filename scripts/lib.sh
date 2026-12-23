@@ -12,6 +12,8 @@ PATCH_FILE="$PROJECT_DIR/patches/bar-content.patch"
 MEDIA_PATCH_FILE="$PROJECT_DIR/patches/media-hide-track-text.patch"
 TARGET_REL="modules/ii/bar/BarContent.qml"
 MEDIA_REL="modules/ii/bar/Media.qml"
+ICON_SOURCE="icons/hicolor/scalable/apps/Logo.png"
+ICON_REL="icons/hicolor/256x256/apps/zuno.png"
 
 log() { printf '%s\n' "$*"; }
 die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
